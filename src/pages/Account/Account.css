@@ -17,19 +17,22 @@
 .account-container {
     margin-top: 7rem;
     display: flex;
-    min-height: 100vh;
+    min-height: calc(100vh - 7rem);
     background-color: #f5f7fa;
+    padding-bottom: 2rem;
 }
 
 .account-sidebar {
     width: 280px;
     background-color: var(--sidebar-bg);
     color: var(--sidebar-text);
-    padding: 2rem 1.5rem;
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    padding: 1.5rem 1rem;
+    position: fixed;
+    left: 0;
+    top: 80px;
+    height: calc(100vh - 80px);
     overflow-y: auto;
+    z-index: 100;
 }
 
 .user-summary {
@@ -108,7 +111,8 @@
     flex: 1;
     padding: 2rem;
     max-width: 900px;
-    margin: 0 auto;
+    margin-left: 300px;
+    width: calc(100% - 300px);
 }
 
 .tab-content {

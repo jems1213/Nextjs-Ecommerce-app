@@ -7,15 +7,15 @@
 }
 
 :root {
-  --primary: var(--c1);
-  --primary-dark: var(--c2);
-  --secondary: var(--c3);
-  --light: var(--c5);
-  --gray: var(--c4);
-  --dark-gray: #777;
+  --primary: #0B1020;
+  --primary-dark: #cc5a2b;
+  --secondary: #1f2937;
+  --light: #f8f9fa;
+  --gray: #6c757d;
+  --dark-gray: #374151;
   --white: #ffffff;
   --black: #000000;
-  --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  --shadow: 0 5px 15px rgba(11, 16, 32, 0.1);
   --transition: all 0.3s ease;
 }
 
@@ -83,7 +83,7 @@ button.btn.primary {
   background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
   background-size: 200% 100%;
   color: var(--white);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  box-shadow: 0 12px 30px rgba(11, 16, 32, 0.12);
   transition: transform 250ms var(--transition), box-shadow 250ms var(--transition), background-position 450ms ease;
 }
 

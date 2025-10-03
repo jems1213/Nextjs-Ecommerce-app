@@ -11,7 +11,7 @@ const Shop = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [shoes, setShoes] = useState([]);
-  const [showFilters, setShowFilters] = useState(true); // Default to true for desktop
+  const [showFilters, setShowFilters] = useState(false);
 
   // Fetch shoes from backend
   useEffect(() => {
@@ -140,67 +140,48 @@ const Shop = () => {
         </button>
 
         {showFilters && (
-          <div className="shop-controls">
-            <div className="filters">
-              <h3>Filter by Brand</h3>
-              <div className="filter-buttons">
-                {['all', 'nike', 'adidas', 'reebok', 'puma'].map((brand) => (
-                  <motion.button
-                    key={brand}
-                    className={`filter-btn ${filter === brand ? 'active' : ''}`}
-                    onClick={() => setFilter(brand)}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    {brand === 'all' ? 'All Brands' : brand.charAt(0).toUpperCase() + brand.slice(1)}
-                  </motion.button>
-                ))}
+          <div className="compact-filters">
+            <div className="filter-row">
+              <select 
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                className="filter-select"
+              >
+                <option value="all">All Brands</option>
+                <option value="nike">Nike</option>
+                <option value="adidas">Adidas</option>
+                <option value="reebok">Reebok</option>
+                <option value="puma">Puma</option>
+              </select>
+              
+              <div className="price-compact">
+                <span>$0</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="200"
+                  value={priceRange[1]}
+                  onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
+                  className="price-slider"
+                />
+                <span>$200</span>
               </div>
-            </div>
-
-            <div className="sort-filter">
-              <div className="price-filter">
-                <h3>Price Range</h3>
-                <div className="price-range">
-                  <span>${priceRange[0]}</span>
-                  <input
-                    type="range"
-                    min="0"
-                    max="200"
-                    value={priceRange[0]}
-                    onChange={(e) => setPriceRange([parseInt(e.target.value), priceRange[1]])}
-                    className="range-slider"
-                  />
-                  <span>${priceRange[1]}</span>
-                </div>
-                <div className="price-range">
-                  <span></span>
-                  <input
-                    type="range"
-                    min="0"
-                    max="200"
-                    value={priceRange[1]}
-                    onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
-                    className="range-slider"
-                  />
-                  <span></span>
-                </div>
-              </div>
-
-              <div className="sort-options">
-                <h3>Sort by</h3>
-                <select 
-                  value={sortOption}
-                  onChange={(e) => setSortOption(e.target.value)}
-                  className="sort-select"
-                >
-                  <option value="featured">Featured</option>
-                  <option value="price-low">Price: Low to High</option>
-                  <option value="price-high">Price: High to Low</option>
-                  <option value="rating">Top Rated</option>
-                  <option value="newest">New Arrivals</option>
-                </select>
-              </div>
+              
+              <select 
+                value={sortOption}
+                onChange={(e) => setSortOption(e.target.value)}
+                className="sort-select"
+              >
+                <option value="featured">Featured</option>
+                <option value="price-low">Price ↑</option>
+                <option value="price-high">Price ↓</option>
+                <option value="rating">Rating</option>
+                <option value="newest">New</option>
+              </select>
+              
+              <button className="reset-filters" onClick={resetFilters}>
+                Reset
+              </button>
             </div>
           </div>
         )}

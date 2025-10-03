@@ -203,69 +203,61 @@ const Home = () => {
           <AnimatePresence>
             {showFilters && (
               <motion.div
-                className={`shop-controls ${showFilters ? 'mobile-visible' : ''}`}
+                className="compact-filters"
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="filters">
-                  <h3>Filter by Brand</h3>
-                  <div className="filter-buttons">
-                    {['all', 'nike', 'adidas', 'reebok', 'puma', 'new balance', 'converse', 'vans', 'asics', 'hoka'].map((brand) => (
-                      <motion.button
-                        key={brand}
-                        className={`filter-btn ${filter === brand ? 'active' : ''}`}
-                        onClick={() => setFilter(brand)}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        {brand === 'all' ? 'All Brands' : brand.charAt(0).toUpperCase() + brand.slice(1)}
-                      </motion.button>
-                    ))}
+                <div className="filter-row">
+                  <select 
+                    value={filter}
+                    onChange={(e) => setFilter(e.target.value)}
+                    className="filter-select"
+                  >
+                    <option value="all">All Brands</option>
+                    <option value="nike">Nike</option>
+                    <option value="adidas">Adidas</option>
+                    <option value="reebok">Reebok</option>
+                    <option value="puma">Puma</option>
+                  </select>
+                  
+                  <div className="price-compact">
+                    <span>$0</span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="300"
+                      value={priceRange[1]}
+                      onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
+                      className="price-slider"
+                    />
+                    <span>$300</span>
                   </div>
-                </div>
-
-                <div className="sort-filter">
-                  <div className="price-filter">
-                    <h3>Price Range: ${priceRange[0]} - ${priceRange[1]}</h3>
-                    <div className="range-slider">
-                      <input 
-                        type="range" 
-                        min="0" 
-                        max="300" 
-                        value={priceRange[0]} 
-                        onChange={(e) => setPriceRange([parseInt(e.target.value), priceRange[1]])}
-                        className="range-input"
-                      />
-                      <input 
-                        type="range" 
-                        min="0" 
-                        max="300" 
-                        value={priceRange[1]} 
-                        onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
-                        className="range-input"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="sort-options">
-                    <h3>Sort by:</h3>
-                    <select 
-                      value={sortOption}
-                      onChange={(e) => setSortOption(e.target.value)}
-                      className="sort-select"
-                    >
-                      <option value="featured">Featured</option>
-                      <option value="price-low">Price: Low to High</option>
-                      <option value="price-high">Price: High to Low</option>
-                      <option value="rating">Top Rated</option>
-                      <option value="newest">New Arrivals</option>
-                    </select>
-                  </div>
+                  
+                  <select 
+                    value={sortOption}
+                    onChange={(e) => setSortOption(e.target.value)}
+                    className="sort-select"
+                  >
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price ↑</option>
+                    <option value="price-high">Price ↓</option>
+                    <option value="rating">Rating</option>
+                    <option value="newest">New</option>
+                  </select>
+                  
+                  <button 
+                    className="reset-filters" 
+                    onClick={() => {
+                      setFilter('all');
+                      setPriceRange([0, 300]);
+                      setSortOption('featured');
+                      setSearchQuery('');
+                    }}
+                  >
+                    Reset
+                  </button>
                 </div>
               </motion.div>
             )}
@@ -296,7 +288,7 @@ const Home = () => {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <ShoeCard shoe={shoe} variant="classic" />
+                  <ShoeCard shoe={shoe} />
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -347,7 +339,7 @@ const Home = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.3 }}
                 >
-                  <ShoeCard shoe={shoe} variant="classic" />
+                  <ShoeCard shoe={shoe} />
                 </motion.div>
               ))}
           </AnimatePresence>

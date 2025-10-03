@@ -28,9 +28,11 @@
 
 .badge{position:absolute;top:12px;left:12px;padding:6px 8px;border-radius:8px;font-weight:700;font-size:12px;color:#fff;z-index:3}
 .badge-new{background:linear-gradient(90deg,var(--accent-2),#06b6d4)}
-.badge-discount{background:linear-gradient(90deg,var(--danger),#f97316);left:auto;right:12px}
+.badge-discount{background:linear-gradient(90deg,var(--danger),#f97316);left:12px;right:auto}
+.badge-discount:only-child{top:12px}
+.badge-new + .badge-discount{top:50px}
 
-.icon-btn{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.92);border:1px solid rgba(0,0,0,0.04);cursor:pointer;transition:transform .18s ease;z-index:3}
+.icon-btn{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.92);border:1px solid rgba(0,0,0,0.04);cursor:pointer;transition:transform .18s ease;z-index:10;opacity:1;visibility:visible}
 .icon-btn:hover{transform:scale(1.05)}
 .icon-btn.active{color:var(--danger)}
 
@@ -49,9 +51,9 @@
 .shoe-name{font-size:16px;margin:0;color:#0f172a}
 
 .selectors{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.colors{display:flex;gap:8px}
-.color-swatch{width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,0.06);cursor:pointer;background:var(--swatch-color);box-shadow:0 4px 12px rgba(2,6,23,0.04)}
-.color-swatch.selected{outline:3px solid rgba(14,165,233,0.12);transform:scale(1.05)}
+.color-dots{display:flex;gap:5px;align-items:center}
+.color-dot{width:20px;height:20px;border-radius:50%;cursor:pointer;border:1px solid rgba(0,0,0,0.1);transition:all 0.2s ease}
+.color-dot.active{transform:scale(1.2);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,0.2)}
 .sizes{display:flex;gap:6px}
 .size-btn{background:transparent;border:1px solid rgba(2,6,23,0.06);padding:6px 8px;border-radius:8px;font-size:13px;cursor:pointer}
 .size-btn.selected{background:linear-gradient(90deg,var(--accent-color),var(--accent-2));color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(0,0,0,0.08);transform:translateY(-2px)}
@@ -119,6 +121,42 @@
 
 .icon-btn.left{left:12px;right:auto}
 
+.wishlist-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.wishlist-heart:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.wishlist-heart.left {
+  left: 12px;
+  right: auto;
+}
+
+.wishlist-heart svg {
+  transition: all 0.2s ease;
+}
+
+.wishlist-heart:hover svg path {
+  stroke: #ff6b35;
+}
+
 .quickview-inline{position:absolute;top:8px;right:10px;display:flex;align-items:center;gap:6px;background:rgb(255,255,255);border:1px solid rgb(201,201,201);padding:6px 10px;border-radius:8px;font-weight:700;text-transform:uppercase;opacity:0;transition:opacity .3s ease;z-index:3}
 .shoe-card--classic:hover .quickview-inline,.shoe-card--classic:focus-within .quickview-inline{opacity:1}
 
@@ -127,14 +165,14 @@
 .product-title{font-size:14px;line-height:1.2}
 .classic-price-row{display:flex;gap:8px;align-items:center;margin:4px 0 6px}
 .product-tagline{color:rgb(155,155,155);font-size:9px;font-weight:700;text-transform:uppercase;margin:4px 0}
-.classic-swatches{display:flex;align-items:center;gap:6px;margin-bottom:6px}
-.swatch-dot{width:20px;height:20px;border-radius:50%;border:1px solid rgb(204,204,204);background:var(--swatch-color);display:inline-block;cursor:pointer;transition:transform .213s ease-in-out}
+
+
 .swatch-dot.selected{transform:scale(1.05)}
 
 .shoe-card--classic{border:1px solid var(--danger)}
 .shoe-card--classic .product-title{color:var(--danger)}
 .shoe-card--classic .btn.primary{background:linear-gradient(90deg,var(--danger),#f97316);border-color:var(--danger)}
-.shoe-card--classic .swatch-dot.selected{outline:3px solid rgba(239,68,68,0.12);transform:scale(1.06)}
+.shoe-card--classic 
 
 /* Accessibility focus states */
 .icon-btn:focus,.dot:focus,.color-swatch:focus,.size-btn:focus,.btn:focus{outline:3px solid rgba(59,130,246,0.18);outline-offset:3px}

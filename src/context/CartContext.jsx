@@ -1,5 +1,7 @@
+'use client'
+
 import { createContext, useContext, useState, useEffect } from 'react';
-import { isValidObjectId } from 'mongoose'; // Assuming you have mongoose/similar utility or a custom check
+// import { isValidObjectId } from 'mongoose'; // Assuming you have mongoose/similar utility or a custom check
 
 const CartContext = createContext();
 
@@ -10,8 +12,8 @@ const isValidMongoId = (id) => {
   if (!id || typeof id !== 'string') {
     return false;
   }
-  // MongoDB ObjectId is a 24-character hexadecimal string
-  return /^[0-9a-fA-F]{24}$/.test(id);
+  // Allow demo/mock IDs or MongoDB ObjectId
+  return /^[0-9a-fA-F]{24}$/.test(id) || id.startsWith('local-') || id.startsWith('mock') || id.startsWith('demo');
 };
 
 export const CartProvider = ({ children }) => {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import api, { API_BASE } from '../../utils/apiClient';
 import axios from 'axios';
 import {
@@ -151,7 +151,7 @@ const IconWrapper = styled(Box)(({ theme }) => ({
 }));
 
 const Order = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -168,7 +168,7 @@ const Order = () => {
         if (!token) {
           setError('Please log in to view your orders');
           setLoading(false);
-          navigate('/login');
+          router.push('/login');
           return;
         }
 
@@ -185,7 +185,7 @@ const Order = () => {
           // Unauthorized - force logout
           localStorage.removeItem('token');
           localStorage.removeItem('user');
-          navigate('/login');
+          router.push('/login');
           return;
         }
         const err = await res.json().catch(() => ({ message: 'Failed to fetch orders' }));
@@ -207,7 +207,7 @@ const Order = () => {
     };
 
     fetchOrders();
-  }, [navigate]);
+  }, [router]);
 
   const handleAccordionChange = (panel) => (event, isExpanded) => {
     setExpanded(isExpanded ? panel : null);
@@ -701,7 +701,7 @@ const Order = () => {
             <Button
               variant="contained"
               color="primary"
-              onClick={() => navigate('/shop')}
+              onClick={() => router.push('/shop')}
               sx={{ mt: 2 }}
             >
               Browse Products

@@ -1,5 +1,8 @@
+'use client'
+
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import api from '../../utils/apiClient';
 import { FiUser, FiMail, FiLock, FiCalendar, FiArrowRight, FiAlertCircle } from 'react-icons/fi';
 import './Register.css';
@@ -15,7 +18,7 @@ const Register = () => {
 
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -109,7 +112,7 @@ const Register = () => {
 
       if (!token || !user) {
         // Registration succeeded but auto-login failed — redirect to login page with a success message
-        navigate('/login');
+        router.push('/login');
         return;
       }
 
@@ -117,7 +120,7 @@ const Register = () => {
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
       window.dispatchEvent(new Event('storage'));
-      navigate('/', { replace: true });
+      router.push('/');
 
     } catch (err) {
       console.error('Registration error:', err);
@@ -230,7 +233,7 @@ const Register = () => {
               aria-label="Agree to terms and conditions"
             />
             <label htmlFor="terms">
-              I agree to the <Link to="/terms" className="inline-link">Terms of Service</Link> and <Link to="/privacy" className="inline-link">Privacy Policy</Link>
+              I agree to the <Link href="/terms" className="inline-link">Terms of Service</Link> and <Link href="/privacy" className="inline-link">Privacy Policy</Link>
             </label>
           </div>
           
@@ -255,7 +258,7 @@ const Register = () => {
         
         <div className="glass-footer">
           <span>Already have an account? </span>
-          <Link to="/login" className="glass-link">Sign in</Link>
+          <Link href="/login" className="glass-link">Sign in</Link>
         </div>
       </div>
     </div>

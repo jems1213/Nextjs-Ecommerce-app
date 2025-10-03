@@ -1,5 +1,8 @@
+'use client'
+
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import api, { API_BASE } from '../../utils/apiClient';
 import axios from 'axios';
 import { FiUser, FiLock, FiArrowRight, FiAlertCircle } from 'react-icons/fi';
@@ -12,7 +15,7 @@ const Login = () => {
   });
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -114,7 +117,7 @@ const Login = () => {
 
       // Update app state
       window.dispatchEvent(new Event('storage'));
-      navigate('/', { replace: true });
+      router.push('/');
 
     } catch (err) {
       console.error('Login error:', err);
@@ -175,7 +178,7 @@ const Login = () => {
           </div>
           
           <div className="form-options">
-            <Link to="/forgot-password" className="forgot-password">
+            <Link href="/forgot-password" className="forgot-password">
               Forgot password?
             </Link>
           </div>
@@ -201,7 +204,7 @@ const Login = () => {
         
         <div className="glass-footer">
           <span>New here? </span>
-          <Link to="/register" className="glass-link">
+          <Link href="/register" className="glass-link">
             Create account
           </Link>
         </div>

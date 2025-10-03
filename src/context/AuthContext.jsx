@@ -1,6 +1,8 @@
+'use client'
+
 import { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import api, { API_BASE } from '../utils/apiClient';
 
 const AuthContext = createContext();
@@ -8,7 +10,7 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     const loadUser = async () => {
@@ -96,7 +98,7 @@ export const AuthProvider = ({ children }) => {
     delete axios.defaults.headers.common['Authorization'];
     setUser(null);
     window.dispatchEvent(new Event('userLoggedOut'));
-    navigate('/login');
+    router.push('/login');
   };
 
   return (

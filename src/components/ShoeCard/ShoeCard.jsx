@@ -53,20 +53,11 @@ const ShoeCard = ({ shoe, variant = 'modern' }) => {
   const [selectedColor, setSelectedColor] = useState(colors[0]);
   const [selectedSize, setSelectedSize] = useState(sizes[0] ?? null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
-  const hoverInterval = useRef(null);
 
   const safeImages = (Array.isArray(images) && images.length) ? images : FALLBACK_IMAGES;
 
-  useEffect(() => {
-    if (isHovered && images.length > 1) {
-      hoverInterval.current = setInterval(() => {
-        setCurrentImageIndex((i) => (i + 1) % images.length);
-      }, 900);
-    }
-    return () => clearInterval(hoverInterval.current);
-  }, [isHovered, images.length]);
+
 
   useEffect(() => {
     try {
@@ -122,16 +113,14 @@ const ShoeCard = ({ shoe, variant = 'modern' }) => {
         {isNew && <span className="badge badge-new">NEW</span>}
         {discount > 0 && <span className="badge badge-discount">-{discount}%</span>}
 
-        <button
-          type="button"
-          className={`icon-btn wishlist ${isWishlisted ? 'active' : ''}`}
-          onClick={toggleWishlist}
-          aria-pressed={isWishlisted}
-          aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          title={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-        >
-          <FaHeart />
-        </button>
+        <div className="wishlist-heart" onClick={toggleWishlist}>
+          <svg width="20" height="18" viewBox="0 0 20 18" fill="none">
+            <path d="M17.367 1.632a4.5 4.5 0 00-6.364 0L10 2.636l-1.003-1.004a4.5 4.5 0 10-6.364 6.364L10 15.364l7.367-7.368a4.5 4.5 0 000-6.364z" 
+                  fill={isWishlisted ? '#ff6b35' : 'none'} 
+                  stroke={isWishlisted ? '#ff6b35' : '#9ca3af'} 
+                  strokeWidth="1.5"/>
+          </svg>
+        </div>
 
         <img
           src={safeImages[currentImageIndex] ?? FALLBACK_IMAGES[0]}
@@ -166,16 +155,13 @@ const ShoeCard = ({ shoe, variant = 'modern' }) => {
         <h3 id={`shoe-${id}-name`} className="shoe-name">{name}</h3>
 
         <div className="selectors">
-          <div className="colors" role="tablist" aria-label="Available colors">
-            {colors.map((c) => (
-              <button
+          <div className="color-dots">
+            {colors.slice(0, 3).map((c, index) => (
+              <span
                 key={`${id}-${c}`}
-                type="button"
-                className={`color-swatch ${selectedColor === c ? 'selected' : ''}`}
-                style={{ '--swatch-color': c }}
+                className={`color-dot ${selectedColor === c ? 'active' : ''}`}
+                style={{ backgroundColor: c }}
                 onClick={(e) => { e.stopPropagation(); setSelectedColor(c); }}
-                aria-pressed={selectedColor === c}
-                title={`Select color ${c}`}
               />
             ))}
           </div>
@@ -223,16 +209,14 @@ const ShoeCard = ({ shoe, variant = 'modern' }) => {
         {isNew && <span className="badge badge-new">NEW</span>}
         {discount > 0 && <span className="badge badge-discount">-{discount}%</span>}
 
-        <button
-          type="button"
-          className={`icon-btn wishlist left ${isWishlisted ? 'active' : ''}`}
-          onClick={toggleWishlist}
-          aria-pressed={isWishlisted}
-          aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          title={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-        >
-          <FaHeart />
-        </button>
+        <div className="wishlist-heart left" onClick={toggleWishlist}>
+          <svg width="20" height="18" viewBox="0 0 20 18" fill="none">
+            <path d="M17.367 1.632a4.5 4.5 0 00-6.364 0L10 2.636l-1.003-1.004a4.5 4.5 0 10-6.364 6.364L10 15.364l7.367-7.368a4.5 4.5 0 000-6.364z" 
+                  fill={isWishlisted ? '#ff6b35' : 'none'} 
+                  stroke={isWishlisted ? '#ff6b35' : '#9ca3af'} 
+                  strokeWidth="1.5"/>
+          </svg>
+        </div>
 
         <div className="image-stack">
           <img
@@ -272,16 +256,13 @@ const ShoeCard = ({ shoe, variant = 'modern' }) => {
 
         <div className="product-tagline">{tagText}</div>
 
-        <div className="classic-swatches">
-          {colors.slice(0, 5).map((c) => (
-            <button
+        <div className="color-dots">
+          {colors.slice(0, 3).map((c, index) => (
+            <span
               key={`${id}-classic-${c}`}
-              type="button"
-              className={`swatch-dot ${selectedColor === c ? 'selected' : ''}`}
-              style={{ '--swatch-color': c }}
+              className={`color-dot ${selectedColor === c ? 'active' : ''}`}
+              style={{ backgroundColor: c }}
               onClick={(e) => { e.stopPropagation(); setSelectedColor(c); }}
-              aria-pressed={selectedColor === c}
-              title={`Select color ${c}`}
             />
           ))}
         </div>
@@ -293,21 +274,9 @@ const ShoeCard = ({ shoe, variant = 'modern' }) => {
     <article
       className={`shoe-card ${variant === 'classic' ? 'shoe-card--classic' : ''}`}
       onMouseEnter={() => {
-        // immediately show second image on hover if available and start carousel
         if (images.length > 1) setCurrentImageIndex(1);
-        setIsHovered(true);
       }}
       onMouseLeave={() => {
-        // restore primary image when hover ends
-        setIsHovered(false);
-        setCurrentImageIndex(0);
-      }}
-      onFocus={() => {
-        if (images.length > 1) setCurrentImageIndex(1);
-        setIsHovered(true);
-      }}
-      onBlur={() => {
-        setIsHovered(false);
         setCurrentImageIndex(0);
       }}
       tabIndex={0}

@@ -1,5 +1,8 @@
+'use client'
+
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+
+import { useRouter } from 'next/navigation';
 import api, { API_BASE } from '../../utils/apiClient';
 import AddressForm from './AddressForm';
 import PaymentForm from './PaymentForm';
@@ -15,7 +18,7 @@ const Account = () => {
   const [paymentMethods, setPaymentMethods] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [backendAvailable, setBackendAvailable] = useState(null);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     // Check backend health separately so we know whether to persist to DB or localStorage
@@ -35,7 +38,7 @@ const Account = () => {
       const storedUser = localStorage.getItem('user');
 
       if (!token && !storedUser) {
-        navigate('/login');
+        router.push('/login');
         setLoading(false);
         return;
       }
@@ -153,12 +156,12 @@ const Account = () => {
     };
 
     fetchUserData();
-  }, [navigate]);
+  }, [router]);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    navigate('/login');
+    router.push('/login');
     window.dispatchEvent(new Event('storage'));
   };
 

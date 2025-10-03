@@ -1,10 +1,12 @@
 import axios from 'axios';
 
-export const API_BASE = import.meta.env.VITE_API_URL || '';
+export const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
 
 // If VITE_API_URL points to localhost but the app is running on a remote host (preview/deploy),
 // fall back to same-origin so requests go to the frontend host (which may proxy to backend).
 function computeBase() {
+  if (typeof window === 'undefined') return API_BASE || 'http://localhost:3000';
+  
   if (!API_BASE) return window.location.origin;
   try {
     const url = new URL(API_BASE);

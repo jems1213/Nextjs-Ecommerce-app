@@ -1,3 +1,5 @@
+'use client'
+
 import React, { createContext, useState, useEffect, useCallback, useContext } from 'react';
 import api from '../utils/apiClient';
 

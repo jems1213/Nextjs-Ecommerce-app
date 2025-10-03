@@ -1,7 +1,9 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { FiArrowLeft, FiShoppingCart, FiHeart } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+'use client'
+
+import Link from 'next/link';
 import SizeGuide from '../SizeGuide/SizeGuide';
 import './ShoeShowcase.css';
 
@@ -12,7 +14,7 @@ const ShoeShowcase = ({ shoe }) => {
 
   return (
     <div className="shoe-showcase">
-      <Link to="/shop" className="back-button">
+      <Link href="/shop" className="back-button">
         <FiArrowLeft /> Back to Shop
       </Link>
 

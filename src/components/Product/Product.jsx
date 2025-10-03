@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { FiArrowLeft, FiShoppingCart, FiHeart, FiShare2 } from 'react-icons/fi';
 import ShoeShowcase from '../../components/ShoeShowcase/ShoeShowcase';
 import SizeGuide from '../../components/SizeGuide/SizeGuide';
@@ -8,7 +9,7 @@ import './Product.css';
 
 const Product = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [selectedSize, setSelectedSize] = useState(null);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -66,7 +67,7 @@ const Product = () => {
       <div className="container">
         <button 
           className="back-button"
-          onClick={() => navigate(-1)}
+          onClick={() => router.back()}
         >
           <FiArrowLeft /> Back to Shop
         </button>

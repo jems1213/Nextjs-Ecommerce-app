@@ -1,6 +1,9 @@
+'use client'
+
 import { useState, useEffect } from 'react';
 import { FaHeart, FaRegHeart, FaTrash, FaShoppingCart, FaCheck } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import './WishlistPage.css';
 
@@ -161,7 +164,7 @@ const WishlistPage = () => {
           </div>
           <h2>Your wishlist is empty</h2>
           <p>Save your favorite items here for later</p>
-          <Link to="/shop" className="shop-btn">Shop Now</Link>
+          <Link href="/shop" className="shop-btn">Shop Now</Link>
         </div>
       ) : (
         <motion.div 
@@ -180,7 +183,7 @@ const WishlistPage = () => {
                 transition={{ duration: 0.3 }}
               >
                 <div className="wishlist-item-image-container">
-                  <Link to={`/product/${item.id}`}>
+                  <Link href={`/product/${item.id}`}>
                     <img 
                       src={item.image || '/default-shoe.jpg'} 
                       alt={item.name} 
@@ -201,7 +204,7 @@ const WishlistPage = () => {
                   )}
                 </div>
                 <div className="wishlist-item-details">
-                  <Link to={`/product/${item.id}`} className="product-link">
+                  <Link href={`/product/${item.id}`} className="product-link">
                     <h3 className="wishlist-item-name">{item.name}</h3>
                   </Link>
                   <p className="wishlist-item-brand">{item.brand}</p>

@@ -1,6 +1,10 @@
+'use client'
+
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiShoppingBag, FiX, FiPlus, FiMinus, FiArrowLeft, FiLock } from 'react-icons/fi';
-import { Link, useNavigate } from 'react-router-dom';
+
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import './Cart.css';
@@ -17,17 +21,17 @@ const Cart = () => {
   } = useCart();
   
   const { login } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const shipping = cartItems.length > 0 ? 15 : 0;
   const total = cartTotal + shipping;
 
   const handleCheckout = () => {
     if (!isAuthenticated) {
-      navigate('/login', { state: { from: '/cart' } });
+      router.push('/login');
       return;
     }
-    navigate('/checkout');
+    router.push('/checkout');
   };
 
   if (!isAuthenticated) {
@@ -41,7 +45,7 @@ const Cart = () => {
       >
         <div className="container">
           <div className="cart-header">
-            <Link to="/shop" className="back-link">
+            <Link href="/shop" className="back-link">
               <FiArrowLeft /> Continue Shopping
             </Link>
             <h1>Your Cart</h1>
@@ -59,13 +63,13 @@ const Cart = () => {
             <div className="auth-buttons">
               <button 
                 className="login-btn"
-                onClick={() => navigate('/login', { state: { from: '/cart' } })}
+                onClick={() => router.push('/login')}
               >
                 Login
               </button>
               <button 
                 className="signup-btn"
-                onClick={() => navigate('/signup', { state: { from: '/cart' } })}
+                onClick={() => router.push('/register')}
               >
                 Create Account
               </button>
@@ -86,7 +90,7 @@ const Cart = () => {
     >
       <div className="container">
         <div className="cart-header">
-          <Link to="/shop" className="back-link">
+          <Link href="/shop" className="back-link">
             <FiArrowLeft /> Continue Shopping
           </Link>
           <h1>Your Cart</h1>
@@ -105,7 +109,7 @@ const Cart = () => {
             <FiShoppingBag size={48} />
             <h2>Your cart is empty</h2>
             <p>Looks like you haven't added anything to your cart yet</p>
-            <Link to="/shop" className="shop-btn">
+            <Link href="/shop" className="shop-btn">
               Browse Products
             </Link>
           </motion.div>

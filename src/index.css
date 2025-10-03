@@ -1,27 +1,32 @@
 /* Centralized theme variables and base styles */
 :root {
-  /* Palette - user provided colors */
-  --c1: #F8BBD0;
-  --c2: #E1BEE7;
-  --c3: #D1C4E9;
-  --c4: #BBDEFB;
-  --c5: #B2EBF2;
-
-  /* Map site tokens to the provided palette */
-  --primary: var(--c1);
-  --primary-2: var(--c2);
-  --primary-3: var(--c3);
-  --primary-4: var(--c4);
-  --primary-5: var(--c5);
-
-  --primary-bg: var(--primary-5);
-  --surface-bg: var(--primary-5);
-  --card-bg: var(--primary-4);
-
-  --accent-color: var(--primary-2);
-  --accent-2: var(--primary-3);
-  --accent-3: var(--primary-4);
-  --message-icon-color: #1D4ED8; /* message/chat icon blue */
+  --primary-color: #0B1020;
+  --secondary-color: #3498db;
+  --accent-color: #0B1020;
+  --accent-2: #3498db;
+  --text-color: #333;
+  --light-text: #7f8c8d;
+  --background-color: #fff;
+  --hover-color: #f8f9fa;
+  --border-color: #e0e0e0;
+  --sidebar-bg: #0B1020;
+  --sidebar-text: rgba(255, 255, 255, 0.9);
+  --sidebar-hover: rgba(255, 255, 255, 0.1);
+  --sidebar-active: rgba(255, 255, 255, 0.2);
+  
+  --primary: #0B1020;
+  --primary-dark: #cc5a2b;
+  --secondary: #8338ec;
+  --accent: #ff006e;
+  --light: #f8f9fa;
+  --dark: #212529;
+  --gray: #6c757d;
+  --light-gray: #e9ecef;
+  --border-radius: 12px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.12);
+  --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+  --message-icon-color: #1D4ED8;
 
   --text-on-dark: rgba(230,238,247,1);
   --text-on-light: #0f1723;
@@ -52,7 +57,7 @@ body {
   font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
-  color: var(--text-on-dark);
+  color: var(--text-on-light);
   background-color: var(--primary-bg);
 }
 

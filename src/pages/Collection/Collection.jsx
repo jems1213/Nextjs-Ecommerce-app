@@ -11,7 +11,7 @@ const Collection = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [shoes, setShoes] = useState([]);
-  const [showFilters, setShowFilters] = useState(true); // Default to true for desktop
+  const [showFilters, setShowFilters] = useState(false);
 
   // Fetch shoes from backend
   useEffect(() => {

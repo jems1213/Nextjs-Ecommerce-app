@@ -1,10 +1,12 @@
+'use client'
+
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from 'react-icons/fa';
 import './Footer.css';
 
 const Footer = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('');
 
@@ -17,7 +19,7 @@ const Footer = () => {
   ];
 
   const handleNavigate = (to) => {
-    navigate(to);
+    router.push(to);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

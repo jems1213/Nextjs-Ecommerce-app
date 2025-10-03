@@ -461,10 +461,12 @@ app.post('/api/orders', protect, async (req, res) => {
 
 app.get('/api/orders', protect, async (req, res) => {
   try {
+    console.log('Fetching orders for user:', req.user._id);
     const orders = await Order.find({ user: req.user._id })
       .sort({ createdAt: -1 })
       .populate('user', 'firstName lastName email');
 
+    console.log('Found orders:', orders.length);
     res.status(200).json({
       status: 'success',
       data: { orders }

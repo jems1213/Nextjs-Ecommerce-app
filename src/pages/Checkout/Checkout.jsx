@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { API_BASE } from '../../utils/apiClient';
 import { 
   FiCheck, 
@@ -34,7 +34,7 @@ const CheckoutForm = ({ cart = [], total = 0, onSuccess }) => {
   const [upiId] = useState(`merchant${Math.floor(100000 + Math.random() * 900000)}@upi`); 
   const [paymentVerified, setPaymentVerified] = useState(false);
   const [orderDetails, setOrderDetails] = useState(null);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     const savedShipping = localStorage.getItem('shippingInfo');
@@ -545,7 +545,7 @@ const CheckoutForm = ({ cart = [], total = 0, onSuccess }) => {
 
           <div className="confirmation-actions">
             <motion.button 
-              onClick={() => navigate('/orders')} 
+              onClick={() => router.push('/orders')} 
               className="view-orders-btn"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -553,7 +553,7 @@ const CheckoutForm = ({ cart = [], total = 0, onSuccess }) => {
               <FiShoppingBag /> View My Orders
             </motion.button>
             <motion.button 
-              onClick={() => navigate('/')} 
+              onClick={() => router.push('/')} 
               className="continue-shopping-btn"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -570,7 +570,7 @@ const CheckoutForm = ({ cart = [], total = 0, onSuccess }) => {
 const Checkout = () => {
   const { cartItems, cartTotal, clearCart } = useCart();
   const [orderComplete, setOrderComplete] = useState(false);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleOrderSuccess = (orderData) => {
     clearCart();
@@ -591,7 +591,7 @@ const Checkout = () => {
           <h2>Your cart is empty</h2>
           <p>Please add some items to your cart before checking out</p>
           <motion.button
-            onClick={() => navigate('/shop')}
+            onClick={() => router.push('/shop')}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

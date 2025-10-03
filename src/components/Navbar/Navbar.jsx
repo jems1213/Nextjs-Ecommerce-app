@@ -1,3 +1,5 @@
+'use client'
+
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import {
@@ -16,13 +18,14 @@ import {
   FiClock,
   FiShield
 } from 'react-icons/fi';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import './Navbar.css';
 
 const Navbar = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
+  const pathname = usePathname();
   const { cartItems, clearCart } = useCart();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -163,12 +166,12 @@ const Navbar = () => {
     // Force user state update on route change
     const userData = localStorage.getItem('user');
     setUser(userData ? JSON.parse(userData) : null);
-  }, [location]);
+  }, [pathname]);
 
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery('');
       setSearchOpen(false);
     }
@@ -192,7 +195,7 @@ const Navbar = () => {
       
       window.dispatchEvent(new Event('storage'));
       window.dispatchEvent(new CustomEvent('userLoggedOut'));
-      navigate('/');
+      router.push('/');
     } catch (error) {
       console.error('Logout failed:', error);
     }
@@ -221,7 +224,7 @@ const Navbar = () => {
 
       <div className="navbar-container">
         {/* Logo */}
-        <Link to="/" className="navbar-logo" onClick={() => setIsOpen(false)}>
+        <Link href="/" className="navbar-logo" onClick={() => setIsOpen(false)}>
           <motion.span
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -239,8 +242,8 @@ const Navbar = () => {
                 className={`nav-item ${category.megaMenu ? 'mega-menu-trigger' : ''}`}
               >
                 <Link
-                  to={category.path}
-                  className={`nav-link ${location.pathname.startsWith(category.path) ? 'active' : ''}`}
+                  href={category.path}
+                  className={`nav-link ${pathname.startsWith(category.path) ? 'active' : ''}`}
                 >
                   {category.name}
                   {category.featured && <span className="featured-badge">New</span>}
@@ -250,8 +253,8 @@ const Navbar = () => {
 
             <li className="nav-item">
               <Link
-                to="/collections"
-                className={`nav-link ${location.pathname.startsWith('/collections') ? 'active' : ''}`}
+                href="/collections"
+                className={`nav-link ${pathname.startsWith('/collections') ? 'active' : ''}`}
               >
                 Collections
               </Link>
@@ -259,8 +262,8 @@ const Navbar = () => {
 
             <li className="nav-item">
               <Link
-                to="/help"
-                className={`nav-link ${location.pathname.startsWith('/help') ? 'active' : ''}`}
+                href="/help"
+                className={`nav-link ${pathname.startsWith('/help') ? 'active' : ''}`}
               >
                 Help
               </Link>
@@ -275,7 +278,7 @@ const Navbar = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.9 }}
           >
-            <Link to="/wishlist" className="icon-link" aria-label="View wishlist">
+            <Link href="/wishlist" className="icon-link" aria-label="View wishlist">
               <FiHeart />
               {wishlistCount > 0 && (
                 <span className="icon-badge">{wishlistCount}</span>
@@ -288,7 +291,7 @@ const Navbar = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.9 }}
           >
-            <Link to="/cart" className="icon-link" aria-label="View shopping bag">
+            <Link href="/cart" className="icon-link" aria-label="View shopping bag">
               <FiShoppingBag />
               {cartCount > 0 && (
                 <span className="icon-badge">{cartCount}</span>
@@ -337,13 +340,13 @@ const Navbar = () => {
                         <p className="user-email">{user.email}</p>
                       </div>
                       <div className="dropdown-divider"></div>
-                      <Link to="/account" className="dropdown-item" onClick={() => setUserDropdownOpen(false)}>
+                      <Link href="/account" className="dropdown-item" onClick={() => setUserDropdownOpen(false)}>
                         <FiUser /> My Account
                       </Link>
-                      <Link to="/orders" className="dropdown-item" onClick={() => setUserDropdownOpen(false)}>
+                      <Link href="/orders" className="dropdown-item" onClick={() => setUserDropdownOpen(false)}>
                         <FiClock /> My Orders
                       </Link>
-                      <Link to="/wishlist" className="dropdown-item" onClick={() => setUserDropdownOpen(false)}>
+                      <Link href="/wishlist" className="dropdown-item" onClick={() => setUserDropdownOpen(false)}>
                         <FiHeart /> My Wishlist ({wishlistCount})
                       </Link>
                       <div className="dropdown-divider"></div>
@@ -362,7 +365,7 @@ const Navbar = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <Link to="/login" className="icon-link signin-link" aria-label="Sign in">
+                <Link href="/login" className="icon-link signin-link" aria-label="Sign in">
                   <FiUser />
                   <span>Sign In</span>
                 </Link>
@@ -422,7 +425,7 @@ const Navbar = () => {
                   <button className="mobile-close" onClick={() => setIsOpen(false)} aria-label="Close menu">
                     <FiX size={20} />
                   </button>
-                  <Link to="/" className="mobile-logo" onClick={() => setIsOpen(false)}>
+                  <Link href="/" className="mobile-logo" onClick={() => setIsOpen(false)}>
                     <span className="logo-icon">👟</span>
                     <span className="mobile-brand">SneakerHub</span>
                   </Link>
@@ -453,7 +456,7 @@ const Navbar = () => {
                     {mainCategories.map((category) => (
                       <Link
                         key={category.name}
-                        to={category.path}
+                        href={category.path}
                         className="mobile-nav-link"
                         onClick={() => setIsOpen(false)}
                       >
@@ -462,11 +465,11 @@ const Navbar = () => {
                       </Link>
                     ))}
 
-                    <Link to="/collections" className="mobile-nav-link" onClick={() => setIsOpen(false)}>
+                    <Link href="/collections" className="mobile-nav-link" onClick={() => setIsOpen(false)}>
                       Collections
                     </Link>
 
-                    <Link to="/help" className="mobile-nav-link" onClick={() => setIsOpen(false)}>
+                    <Link href="/help" className="mobile-nav-link" onClick={() => setIsOpen(false)}>
                       Help
                     </Link>
                   </div>
@@ -475,10 +478,10 @@ const Navbar = () => {
                 <div className="mobile-auth-section">
                   {!user && (
                     <div className="mobile-auth-links-group">
-                      <Link to="/login" className="mobile-auth-link primary" onClick={() => setIsOpen(false)}>
+                      <Link href="/login" className="mobile-auth-link primary" onClick={() => setIsOpen(false)}>
                         Sign In
                       </Link>
-                      <Link to="/register" className="mobile-auth-link secondary" onClick={() => setIsOpen(false)}>
+                      <Link href="/register" className="mobile-auth-link secondary" onClick={() => setIsOpen(false)}>
                         Create Account
                       </Link>
                     </div>
