@@ -38,7 +38,7 @@ if (useCloudinary) {
       transformation: [{ width: 500, height: 500, crop: 'limit' }]
     }
   });
-  upload = multer({ storage: storage });
+  upload = multer({ storage: storage, limits: { fileSize: 5 * 1024 * 1024 } }); // 5MB limit
 } else {
   // ensure upload dir exists
   const uploadDir = path.join(__dirname, 'public', 'uploads');
@@ -50,7 +50,7 @@ if (useCloudinary) {
       cb(null, `${Date.now()}-${Math.random().toString(36).slice(2,8)}${ext}`);
     }
   });
-  upload = multer({ storage: diskStorage, limits: { fileSize: 2 * 1024 * 1024 } }); // 2MB limit
+  upload = multer({ storage: diskStorage, limits: { fileSize: 5 * 1024 * 1024 } }); // 5MB limit
   // serve uploads statically
   app.use('/uploads', express.static(uploadDir));
 }
